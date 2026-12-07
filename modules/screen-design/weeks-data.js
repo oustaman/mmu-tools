@@ -327,24 +327,24 @@ const WEEKS = [
 },
 {
  n:10, title:"Link it, and check it",
- makes:["Click-through: your B6 screens, linked (B8)","Before and after → D2, D3"],
+ makes:["Prototype: your B6 screens, linked","Click-through, mapped → D2, D3"],
  shown:[
   {s:"Mike works on his own deck, live", slides:"Mike’s deck", u:MIKE_DECK, ul:"Mike’s deck (SharePoint)", take:"The same deck you are making, built in front of you. Open it any time to see where his is up to."},
  ],
  three:[
-  {t:"A click-through that works", d:"Link every button on your B6 screens to the slide it leads to. That is B8: nothing else to make. Checked in the PDF."},
+  {t:"A prototype that works", d:"Link every button on your B6 screens to the slide it leads to, and check it in the PDF. B8 only if your prototype is outside your deck, in Figma for example."},
   {t:"Before and after", d:"D2, every step with a reason, and D3, your two most changed screens side by side."},
   {t:"One read-through of Part C", d:"Before week 11: C1–C5 quote Part A, C6–C8 name a decision, about 70–90 words each.", open:true},
  ],
  workshop:{
   slides:true,
   aim:"A prototype that clicks through in the PDF, the before and after shown side by side, and Part C read through once.",
-  out:{"sec": ["B6", "B8", "D2", "D3"]},
-  maybe:["C9", "D4"],
+  out:{"sec": ["B6", "D2", "D3"]},
+  maybe:["B8", "C9", "D4"],
   run:[
-   {s:"Link your screens: your prototype", d:"The links go on your <code>B6</code> slides, and that is <code>B8</code> done: no extra slide. In PowerPoint: <b>1</b> one screen per slide. <b>2</b> Insert › Shapes › Rectangle, drawn over a button. <b>3</b> Shape Format › Shape Fill › <b>No Fill</b>, and Shape Outline › <b>No Outline</b>. <b>4</b> With the rectangle selected, Insert › Link › <b>Place in This Document</b> (on a Mac, <b>This Document</b>), and pick the slide that button leads to. <b>5</b> Every button: Continue, Back, and a way out such as the logo going home. Copy the Back rectangle onto every slide and change where it goes. <b>6</b> Transitions › untick <b>On Mouse Click</b> on every slide, so only the buttons move you on. Google Slides: the same, with Insert › Link › <b>Slides in this presentation</b>. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>."},
+   {s:"Link your screens: your prototype", d:"The links go on your <code>B6</code> slides, and that is your prototype. (<code>B8</code> is only for a prototype outside your deck, in Figma for example: the link goes there.) In PowerPoint: <b>1</b> one screen per slide. <b>2</b> Insert › Shapes › Rectangle, drawn over a button. <b>3</b> Shape Format › Shape Fill › <b>No Fill</b>, and Shape Outline › <b>No Outline</b>. <b>4</b> With the rectangle selected, Insert › Link › <b>Place in This Document</b> (on a Mac, <b>This Document</b>), and pick the slide that button leads to. <b>5</b> Every button: Continue, Back, and a way out such as the logo going home. Copy the Back rectangle onto every slide and change where it goes. <b>6</b> Transitions › untick <b>On Mouse Click</b> on every slide, so only the buttons move you on. Google Slides: the same, with Insert › Link › <b>Slides in this presentation</b>. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>."},
    {s:"Export a test PDF, and click it", d:"Export the deck as a PDF, open it in a browser, and click every link. A link that works in the editor can vanish in the export, and the PDF is what is marked."},
-   {s:"Before and after", d:"<code>B8</code> and <code>D2</code> both look like lists with arrows, but they are different. B8 is where each button goes: it works. D2 is what happened to each old step, and why: it is better. Check every step in <code>D2</code> has a reason, then fill <code>D3</code>: your two most changed screens, before beside after."},
+   {s:"Before and after", d:"<code>D2</code> is a slide you write: every step of the old journey, what happened to it (kept, merged, moved or removed), and why. It is your click-through, mapped: the journey your linked <code>B6</code> screens walk through, step by step. Check every step in <code>D2</code> has a reason, then fill <code>D3</code>: your two most changed screens, before beside after."},
    {s:"Read two sections aloud", d:"Read two of your C sections to a partner: does each one describe, or defend? Fix the one that describes by naming what you rejected, and why."},
    {s:"Start the last two, if you can", d:"<code>C9</code>: list every source you cited, in Cite Them Right Harvard. Your Gallery choices and mood board already have theirs. <code>D4</code>: your AI statement, from your log in <code>A7</code>; no AI used is one line. Week 11 has no class, so start them here."},
   ],
@@ -365,12 +365,12 @@ const WEEKS = [
  ],
  workshop:{
   /* online or in the room: DROPIN in sd-common.js decides (example sheets load this file without it) */
-  aim: (typeof DROPIN === 'object' && DROPIN.where === 'online')
-    ? "No class this week. Mike is online on Teams from " + DROPIN.from + " to help anyone who joins: polish, check and submit. Message him on Teams and he marks you as attending."
-    : "No class this week. Mike is in the room to help anyone who comes: polish, check and submit.",
-  when: (typeof DROPIN === 'object' && DROPIN.where === 'online')
-    ? "No class · drop-in on Teams from " + DROPIN.from + ", and Mike will help"
-    : "No class · drop in at the usual time, and Mike will help",
+  aim: ({ online: "No class this week. Mike is on Teams from " + (typeof DROPIN === 'object' ? DROPIN.from : '') + " to help anyone who joins: polish, check and submit. Message him on Teams and he clocks you in.",
+          both: "No class, only the workshop. Mike is on campus to help: polish, check and submit. Working from home? Drop in on Teams at " + (typeof DROPIN === 'object' ? DROPIN.from : '') + " and he clocks you in." }
+        )[typeof DROPIN === 'object' ? DROPIN.where : 'room'] || "No class this week. Mike is in the room to help anyone who comes: polish, check and submit.",
+  when: ({ online: "No class · drop-in on Teams from " + (typeof DROPIN === 'object' ? DROPIN.from : '') + ", and Mike will help",
+           both: "No class, only the workshop · on campus, or on Teams at " + (typeof DROPIN === 'object' ? DROPIN.from : '') }
+        )[typeof DROPIN === 'object' ? DROPIN.where : 'room'] || "No class · drop in at the usual time, and Mike will help",
   out:{"sec": ["C9", "D4"]},
   bring:"Your PDF",
   run:[

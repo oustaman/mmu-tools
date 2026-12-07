@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workshop slides — Screen Design</title>
-<link rel="stylesheet" href="deck-kit.css?v=202612071300">
+<link rel="stylesheet" href="deck-kit.css?v=202612071500">
 <style>
 
 
@@ -111,10 +111,10 @@
 <main id="deck"></main>
 <footer><div class="wrap"><p>Screen Design · Level 4 · 2026–27</p></div></footer>
 
-<script src="sd-common.js?v=202612071300"></script>
-<script src="weeks-data.js?v=202612071300"></script>
+<script src="sd-common.js?v=202612071500"></script>
+<script src="weeks-data.js?v=202612071500"></script>
 <script src="example-council-data.js"></script>
-<script src="deck-kit.js?v=202612071300"></script>
+<script src="deck-kit.js?v=202612071500"></script>
 <script>
 (function () {
   /* Workshop slides for weeks 6 to 10: what we make today, where each student is, the steps, what the
@@ -196,20 +196,18 @@
       last: { t: 'Before next week', body: '<p class="lead">Finish every screen for B6. Next week you link them into a prototype that clicks through.</p>' } },
     10: { h: 'Link it, and check it', secs: ['B6', 'D2', 'D3'],
       lead: 'Today your screens become a prototype that clicks through, and you show the before beside the after.',
-      steps: ['Link every button on your B6 screens to the slide it leads to, with a way back and a way out. That is B8 done: no extra slide.',
+      steps: ['Link every button on your B6 screens to the slide it leads to, with a way back and a way out. That is your prototype.',
         'Export a PDF, open it, and click every link.',
         'Check every step in D2 has a reason, then put your two most changed screens before and after in D3.',
         'Read two C sections to a partner: does each describe, or defend? Fix the one that describes.',
         'If you can, start C9 (every source you cited) and D4 (your AI statement, from A7). Week 11 has no class.'],
       example: `<div class="shots">${shot('council-D3.png', 'D3: before and after, side by side')}</div>${SRC}`,
-      /* B8 needs no slide of its own (Mike, 7 Dec 2026): the links on B6 are the click-through */
-      clear: { t: 'B6, B8, D2', h: 'B6, B8 and D2: what each one is',
-        body: `<div class="lanes">
-    <div class="lane"><h3>B6 · your screens</h3><p>One screen per slide. <b>The links go here.</b></p><p class="src">What does it look like?</p></div>
-    <div class="lane"><h3>B8 · the click-through</h3><p>Every button on B6 linked to the slide it leads to. <b>Done when B6 is linked:</b> no extra slide.</p><p class="src">Where does each button go?</p></div>
-    <div class="lane"><h3>D2 · before and after</h3><p>Each old step: kept, merged, moved or removed, <b>and why</b>.</p><p class="src">What did I change, and why?</p></div>
-  </div>
-  <p class="mnote"><b>B6 linked is the prototype: it works. D2 is the argument: it is better.</b> Both look like lists with arrows; only D2 needs a slide.</p>` },
+      /* Mike, 7 Dec 2026: B6 with links is the prototype; D2 is the click-through, mapped; B8 stays, but only for a prototype outside the deck */
+      clear: { t: 'Prototype or D2?', h: 'Your prototype, and D2: two different things',
+        body: `<div class="duo">
+    <div><h3>Your prototype: B6, linked</h3><p class="lead">Your screens, one per slide, with every button linked to the slide it leads to. Nothing to write. <b>B8 only if your prototype is outside your deck</b> (Figma, a website): the link goes there.</p><div class="shots">${shot('council-B6.png', 'B6: a finished screen. Its buttons get links.')}</div></div>
+    <div><h3>D2: the click-through, mapped</h3><p class="lead">A slide you write: every step of the old journey, what happened to it, and why.</p>${ex('D2')}</div>
+  </div>${SRC}` },
       how: { t: 'Make it click', h: 'Make it click: a prototype in PowerPoint',
         body: `<ol class="pts">
     <li>One screen per slide: your B6.</li>
@@ -222,7 +220,7 @@
   </ol>
   <p class="src">Google Slides: the same, with Insert › Link › Slides in this presentation. A whole app made this way: <a href="examples.html#pdf-prototype">a prototype that is one PDF</a>.</p>` },
       notice: true,
-      last: { t: 'Before you go', body: '<p class="lead">Export the deck as a PDF, open it, and click every link. A link that works in PowerPoint can vanish in the PDF, and the PDF is what gets marked.</p><p class="try">Week 11 has no class: ' + (SD.DROPIN.where === 'online' ? 'Mike is on Teams from ' + SD.DROPIN.from + ' to help anyone who joins.' : 'Mike is in the room to help anyone who comes.') + ' Hand in by Friday 8 January 2027, 21:00.</p>' } },
+      last: { t: 'Before you go', body: '<p class="lead">Export the deck as a PDF, open it, and click every link. A link that works in PowerPoint can vanish in the PDF, and the PDF is what gets marked.</p><p class="try">Week 11 has no class: ' + ({ online: 'Mike is on Teams from ' + SD.DROPIN.from + ' to help anyone who joins.', both: 'only the workshop. Mike is on campus, or drop in on Teams at ' + SD.DROPIN.from + '.' }[SD.DROPIN.where] || 'Mike is in the room to help anyone who comes.') + ' Hand in by Friday 8 January 2027, 21:00.</p>' } },
   };
   /* For whoever runs the room: what to say in two minutes, what to look for, and the snag that comes up.
      Shown on the page, hidden in Present, so a tutor can read it once before the session and nothing more. */
@@ -237,7 +235,7 @@
     9: ['Say: finish every screen, then two short texts: C5 (why the best A6 decision matters, on its finished screen) and C6 (one ethics or sustainability decision).',
       'Look for: the three A6 decisions visible on the finished screens.',
       'Mention: the feedback form, on its own slide near the end, for a second round of feedback.'],
-    10: ['Say: link the B6 screens into a prototype (that is B8, no extra slide), check it in the PDF, and show the before beside the after (D2, D3).',
+    10: ['Say: link the B6 screens into a prototype, check it in the PDF, and map the click-through in D2, then D3. B8 only for a prototype outside the deck (Figma).',
       'Look for: every screen linked forward, with a way back and a way out.',
       'Snag: links that work in PowerPoint and vanish in the PDF. Everyone exports and clicks before leaving.'],
   };
