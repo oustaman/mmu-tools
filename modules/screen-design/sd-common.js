@@ -37,7 +37,8 @@ const CONTACT = { email: 'm.oustamanolakis@mmu.ac.uk', days: 'Wednesday or Thurs
 /* Week 11, the drop-in, and the last feedback before the break. Swap `where` between 'online' and 'room'
    and every page follows: the homepage, week 11, and the announcement on week 10's page and slides. Paste
    the Teams meeting link into `teams` when it exists; until then the card says it is coming. */
-const DROPIN = { where: 'online', teams: '', from: '11:00', to: '',
+const DROPIN = { where: 'online', teams: 'https://teams.microsoft.com/meet/3320663550917846?p=jiaf8nZCYyfOIu9dQa',
+                 meetingId: '332 066 355 091 784 6', passcode: 'Q4nx9v4s', from: '11:00', to: '',
                  feedbackBy: 'Thursday 17 December', quiet: 'Friday 18 December', reply: 'Monday 21 or Tuesday 22 December' };
 
 
@@ -316,7 +317,7 @@ const SD = (() => {
     const day = dateOf(TERM.WEEKS).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
     const online = DROPIN.where === 'online', time = DROPIN.from + (DROPIN.to ? '\u2013' + DROPIN.to : '');
     const join = !online ? '' : DROPIN.teams
-      ? `<div class="dia"><a class="dib" href="${DROPIN.teams}" target="_blank" rel="noopener">Join the drop-in on Teams</a></div>`
+      ? `<div class="dia"><a class="dib" href="${DROPIN.teams}" target="_blank" rel="noopener">Join the drop-in on Teams</a>${DROPIN.meetingId ? `<span>Meeting ID <code>${DROPIN.meetingId}</code> \u00b7 passcode <code>${DROPIN.passcode}</code></span>` : ''}</div>`
       : '<div class="dia"><span class="dsoon">The Teams link appears here before the session.</span></div>';
     const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Screen Design: feedback')}`;
     return `<div class="dic"><h3>Week ${TERM.WEEKS}: ${online ? 'drop-in on Teams' : 'drop-in, in the room'}, ${day}${online ? ', from ' + time : ''}</h3>
