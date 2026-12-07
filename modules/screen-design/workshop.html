@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workshop slides — Screen Design</title>
-<link rel="stylesheet" href="deck-kit.css?v=202611241116">
+<link rel="stylesheet" href="deck-kit.css?v=202612071200">
 <style>
 
 
@@ -111,10 +111,10 @@
 <main id="deck"></main>
 <footer><div class="wrap"><p>Screen Design · Level 4 · 2026–27</p></div></footer>
 
-<script src="sd-common.js?v=202611241116"></script>
-<script src="weeks-data.js?v=202611241116"></script>
+<script src="sd-common.js?v=202612071200"></script>
+<script src="weeks-data.js?v=202612071200"></script>
 <script src="example-council-data.js"></script>
-<script src="deck-kit.js?v=202611241116"></script>
+<script src="deck-kit.js?v=202612071200"></script>
 <script>
 (function () {
   /* Workshop slides for weeks 6 to 10: what we make today, where each student is, the steps, what the
@@ -194,15 +194,35 @@
       example: `<div class="duo">${ex('C5')}${ex('C6')}</div>${SRC}`,
       fb: 'w9', fbLead: 'A second round: fill it in again, and Mike will look at your deck again.',
       last: { t: 'Before next week', body: '<p class="lead">Finish every screen for B6. Next week you link them into a prototype that clicks through.</p>' } },
-    10: { h: 'Link it, and check it', secs: ['B8', 'D2', 'D3'],
+    10: { h: 'Link it, and check it', secs: ['B6', 'D2', 'D3'],
       lead: 'Today your screens become a prototype that clicks through, and you show the before beside the after.',
-      steps: ['Link every screen to the next, with a way back and a way out. That is B8: links inside your deck are all it takes. (A whole app made this way is on the Examples page.)',
+      steps: ['Link every button on your B6 screens to the slide it leads to, with a way back and a way out. That is B8 done: no extra slide.',
         'Export a PDF, open it, and click every link.',
         'Check every step in D2 has a reason, then put your two most changed screens before and after in D3.',
         'Read two C sections to a partner: does each describe, or defend? Fix the one that describes.',
         'If you can, start C9 (every source you cited) and D4 (your AI statement, from A7). Week 11 has no class.'],
       example: `<div class="shots">${shot('council-D3.png', 'D3: before and after, side by side')}</div>${SRC}`,
-      last: { t: 'Before you go', body: '<p class="lead">Export the deck as a PDF, open it, and click every link. A link that works in PowerPoint can vanish in the PDF, and the PDF is what gets marked.</p><p class="try">Week 11 has no class. Mike is in the room to help anyone who comes. Hand in by Friday 8 January 2027, 21:00.</p>' } },
+      /* B8 needs no slide of its own (Mike, 7 Dec 2026): the links on B6 are the click-through */
+      clear: { t: 'B6, B8, D2', h: 'B6, B8 and D2: what each one is',
+        body: `<div class="lanes">
+    <div class="lane"><h3>B6 · your screens</h3><p>One screen per slide. <b>The links go here.</b></p><p class="src">What does it look like?</p></div>
+    <div class="lane"><h3>B8 · the click-through</h3><p>Every button on B6 linked to the slide it leads to. <b>Done when B6 is linked:</b> no extra slide.</p><p class="src">Where does each button go?</p></div>
+    <div class="lane"><h3>D2 · before and after</h3><p>Each old step: kept, merged, moved or removed, <b>and why</b>.</p><p class="src">What did I change, and why?</p></div>
+  </div>
+  <p class="mnote"><b>B6 linked is the prototype: it works. D2 is the argument: it is better.</b> Both look like lists with arrows; only D2 needs a slide.</p>` },
+      how: { t: 'Make it click', h: 'Make it click: a prototype in PowerPoint',
+        body: `<ol class="pts">
+    <li>One screen per slide: your B6.</li>
+    <li><b>Insert › Shapes › Rectangle</b>, drawn over a button.</li>
+    <li><b>Shape Format › Shape Fill › No Fill</b>, then <b>Shape Outline › No Outline</b>. The box is invisible.</li>
+    <li>Select it, <b>Insert › Link › Place in This Document</b> (Mac: <b>This Document</b>), and pick the slide the button leads to.</li>
+    <li>Every button: Continue, Back, and a way out. Copy the Back box onto every slide, then change where it goes.</li>
+    <li><b>Transitions</b>: untick <b>On Mouse Click</b>, so only the buttons move you on.</li>
+    <li>Export to PDF, open it, and click every link.</li>
+  </ol>
+  <p class="src">Google Slides: the same, with Insert › Link › Slides in this presentation. A whole app made this way: <a href="examples.html#pdf-prototype">a prototype that is one PDF</a>.</p>` },
+      notice: true,
+      last: { t: 'Before you go', body: '<p class="lead">Export the deck as a PDF, open it, and click every link. A link that works in PowerPoint can vanish in the PDF, and the PDF is what gets marked.</p><p class="try">Week 11 has no class: ' + (SD.DROPIN.where === 'online' ? 'Mike is on Teams from ' + SD.DROPIN.from + ' to help anyone who joins.' : 'Mike is in the room to help anyone who comes.') + ' Hand in by Friday 8 January 2027, 21:00.</p>' } },
   };
   /* For whoever runs the room: what to say in two minutes, what to look for, and the snag that comes up.
      Shown on the page, hidden in Present, so a tutor can read it once before the session and nothing more. */
@@ -217,7 +237,7 @@
     9: ['Say: finish every screen, then two short texts: C5 (why the best A6 decision matters, on its finished screen) and C6 (one ethics or sustainability decision).',
       'Look for: the three A6 decisions visible on the finished screens.',
       'Mention: the feedback form, on its own slide near the end, for a second round of feedback.'],
-    10: ['Say: link the screens into a prototype, check it in the PDF, and show the before beside the after.',
+    10: ['Say: link the B6 screens into a prototype (that is B8, no extra slide), check it in the PDF, and show the before beside the after (D2, D3).',
       'Look for: every screen linked forward, with a way back and a way out.',
       'Snag: links that work in PowerPoint and vanish in the PDF. Everyone exports and clicks before leaving.'],
   };
@@ -243,7 +263,7 @@
   <ul class="chips">${d.secs.map(s => `<li><b>${s}</b>${esc(SEC[s].t)}</li>`).join('')}</ul>
   ${TUTOR[n] ? `<div class="tnote"><b>For tutors</b> <span>(hidden when you press Present)</span><ul>${TUTOR[n].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 </div></section>
-${['concept', 'eg', 'tools'].filter(k => d[k]).map(k => `<section class="sl" data-t="${esc(d[k].t)}"><div class="wrap">
+${['concept', 'eg', 'tools', 'clear', 'how'].filter(k => d[k]).map(k => `<section class="sl" data-t="${esc(d[k].t)}"><div class="wrap">
   <h2>${esc(d[k].h)}</h2>
   ${d[k].body}
 </div></section>`).join('')}
@@ -272,6 +292,10 @@ ${d.fb ? `<section class="sl" data-t="Feedback form"><div class="wrap">
   <ol class="pts"><li>Check your deck is in your shared folder, shared with Mike.</li><li>Fill in the form. It takes two minutes.</li><li>Mike leaves feedback right in your deck, as comments.</li></ol>
   ${FEEDBACK_FORM[d.fb] ? `<p class="fbgo"><a href="${FEEDBACK_FORM[d.fb]}" target="_blank" rel="noopener">Open the feedback form</a></p><p class="fburl">${esc(FEEDBACK_FORM[d.fb].replace(/^https:\/\//, ''))}</p>` : '<p class="none-yet">Your tutor shares the link in the room.</p>'}
   <p class="src">Optional. The link is on this slide, and on the week page.</p>
+</div></section>` : ''}
+${d.notice ? `<section class="sl" data-t="Next week"><div class="wrap">
+  <h2>Next week, and feedback</h2>
+  ${SD.dropinCard()}
 </div></section>` : ''}
 <section class="sl" data-t="${esc(d.last.t)}"><div class="wrap">
   <h2>${esc(d.last.t)}</h2>

@@ -34,6 +34,11 @@ const FEEDBACK_FORM = { w7: 'https://forms.cloud.microsoft/e/FkCJKpKu2d', w9: 'h
 /* How to reach Mike outside class: office hours and private meetings, online, on a Wednesday or Thursday.
    The homepage and the Confused? page both draw this card (SD.officeCard). */
 const CONTACT = { email: 'm.oustamanolakis@mmu.ac.uk', days: 'Wednesday or Thursday', until: 'Thursday 10 December' };
+/* Week 11, the drop-in, and the last feedback before the break. Swap `where` between 'online' and 'room'
+   and every page follows: the homepage, week 11, and the announcement on week 10's page and slides. Paste
+   the Teams meeting link into `teams` when it exists; until then the card says it is coming. */
+const DROPIN = { where: 'online', teams: '', from: '11:00', to: '',
+                 feedbackBy: 'Thursday 17 December', quiet: 'Friday 18 December', reply: 'Monday 21 or Tuesday 22 December' };
 
 
 /* The day itself. The lecture, then two workshops with your group: one group starts each an hour later
@@ -113,14 +118,12 @@ const PARTS = [
    {sec:"B5", t:"Wireframe set", dw:8, d:"One per screen in A2",
     h:"Every screen of your journey, drawn once, the way you chose, with real words: plain boxes and labels, or as detailed as you like. The concept sketch you circled in B1 can be the first one, redrawn with real words. Use any tool you like: paper, Canva, Figma, PowerPoint, Google Slides, the <a href=\"screen-maker.html\">Screen maker</a> or <a href=\"https://app.diagrams.net/\" target=\"_blank\" rel=\"noopener\">draw.io</a>. The tool is not marked; a complete set is.", f:["[ paste wireframes ]","Caption (it must fit on the slide):"]},
    {sec:"B6", t:"The finished screens", dw:9, d:"Every screen of the journey",
-    h:"Every screen of your journey, one per slide, with wording and content as real as you can make them: real words, names and numbers, no filler text. Fidelity is your choice, from mid-fidelity wireframes to polished screens with your grid, type and colours from A3\u2013A5. Add links, and these screens become your prototype (B8). Make them in PowerPoint, Google Slides, Figma or anything you like.", f:["[ paste screens ]","Caption (it must fit on the slide):"]},
+    h:"Every screen of your journey, one per slide, with wording and content as real as you can make them: real words, names and numbers, no filler text. Fidelity is your choice, from mid-fidelity wireframes to polished screens with your grid, type and colours from A3\u2013A5. Link them, button by button, and these screens are your prototype: that is B8, with nothing else to make. Make them in PowerPoint, Google Slides, Figma or anything you like.", f:["[ paste screens ]","Caption (it must fit on the slide):"]},
    {sec:"B7", t:"Other screen sizes (optional)", dw:9, d:"Only if your project needs them", opt:true,
     h:"Optional. If your journey is used on more than one size of screen, show your key screens at those sizes \u2014 adapted, not shrunk. Improving the flow matters more than making more screens.", f:["[ paste screens at other sizes, if you made any ]","Caption (it must fit on the slide):"]},
-   {sec:"B8", t:"Click-through", dw:10, d:"The journey, start to finish",
-    h:"Your screens linked so a marker can walk the journey from start to finish, with a way back and a way out: that is your prototype. Any fidelity counts, from linked sketches to wireframes to finished screens, as long as it clicks through. Put a \u201cStart the prototype \u2192\u201d link on this slide. How to link them: <a href=\"weeks.html?w=10\">week 10</a>. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>. Built in Figma instead? Link to it from this slide, shared so anyone with the link can view it, and still include the screens as slides.",
-    f:["From slide  →  to slide  —  what the reader clicked",
-       "1.","2.","3.","4.","5.","6.","",
-       "Every step links to the next, with a way back and a way out. Links are checked for existence and destination, not elegance."]}
+   {sec:"B8", t:"Click-through", dw:10, d:"Your B6 screens, linked",
+    h:"Nothing new to make. When every button on your B6 screens links to the slide it leads to, with a way back and a way out, B8 is done: those links are your click-through, and your prototype. Any fidelity counts, from linked sketches to finished screens, as long as it clicks through in the PDF. How to link them in PowerPoint: <a href=\"weeks.html?w=10#workshop\">week 10</a>. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>. Built in Figma instead? Link to it from your first B6 slide, shared so anyone with the link can view it, and still include the screens as slides.",
+    f:["Nothing to add: the links on your B6 screens are your click-through.","","Optional: a \u201cStart the prototype \u2192\u201d link to your first screen."]}
   ]},
  {id:"C", name:"Rationale", tag:"short written answers",
   desc:"The written part, about 500–700 words in all: about 70–90 words for each of C1–C8, drafted in the week that made each decision. C1–C5 each quote something from Part A; C6–C8 each name one decision on your screens.",
@@ -299,7 +302,32 @@ const SD = (() => {
     return `<div class="ofc"><h3>Office hours and private meetings</h3><p>Want to talk something through, one to one? Contact Mike directly. We can meet online, any ${CONTACT.days}, before ${CONTACT.until}.</p><div class="ofa"><a class="ofb" href="${href}">Email Mike to arrange a meeting</a><span>or write to <code>${CONTACT.email}</code></span></div></div>`;
   }
 
-  return { start, dead, all, total: all.length, week, dateOf, mondayOf, daysToDeadline, feedback, officeCard, CONTACT,
+  /** Week 11's drop-in and the last feedback before the break: one card, the same words on the homepage,
+   *  the week 10 and 11 pages and the week 10 slides. Everything in it comes from DROPIN. */
+  function dropinCard(){
+    if (!document.getElementById('dicss')) { const st = document.createElement('style'); st.id = 'dicss'; st.textContent =
+      '.dic{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--lec);border-radius:0 14px 14px 0;padding:16px 20px;margin:18px 0;max-width:820px}' +
+      '.dic h3{margin:0 0 4px;font-size:1.12rem;color:var(--ink)}.dic p{margin:0 0 12px;color:var(--ink-2);line-height:1.5}.dic p b{color:var(--ink)}' +
+      '.dic .dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px}.dic .dia:last-child{margin-bottom:0}' +
+      '.dic a.dib{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--lec);color:#fff;font-weight:700;text-decoration:none}' +
+      '.dic a.dib:hover{filter:brightness(1.1)}.dic a.dib:focus-visible{outline:3px solid var(--ink);outline-offset:2px}html[data-theme="dark"] .dic a.dib{color:#151314}' +
+      '.dic .dsoon{color:var(--ink-3);font-style:italic}';
+      document.head.appendChild(st); }
+    const day = dateOf(TERM.WEEKS).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    const online = DROPIN.where === 'online', time = DROPIN.from + (DROPIN.to ? '\u2013' + DROPIN.to : '');
+    const join = !online ? '' : DROPIN.teams
+      ? `<div class="dia"><a class="dib" href="${DROPIN.teams}" target="_blank" rel="noopener">Join the drop-in on Teams</a></div>`
+      : '<div class="dia"><span class="dsoon">The Teams link appears here before the session.</span></div>';
+    const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Screen Design: feedback')}`;
+    return `<div class="dic"><h3>Week ${TERM.WEEKS}: ${online ? 'drop-in on Teams' : 'drop-in, in the room'}, ${day}${online ? ', from ' + time : ''}</h3>
+      <p>No class. ${online ? `Mike is online from ${time} to look at your work and help anyone who joins. <b>Message Mike on Teams and he marks you as attending.</b>`
+        : 'Mike is in the room at the usual time to look at your work and help anyone who comes.'}</p>${join}
+      <h3>Feedback: last chance ${DROPIN.feedbackBy}</h3>
+      <p>Email Mike by then. No reply by ${DROPIN.quiet}? There has been a rush of requests, and you will hear back on ${DROPIN.reply}. No feedback over the break.</p>
+      <div class="dia"><a class="dib" href="${mail}">Email Mike for feedback</a><span>or write to <code>${CONTACT.email}</code></span></div></div>`;
+  }
+
+  return { start, dead, all, total: all.length, week, dateOf, mondayOf, daysToDeadline, feedback, officeCard, dropinCard, DROPIN, CONTACT,
            SESSIONS, DAY: TERM.DAY, PARTS, skeleton, slideText,
            expectedBy, dueIn, partDeadlines, read, write, doneCount, isDone, fmt, fmtFull, fmtShort, WEEKS: TERM.WEEKS };
 })();

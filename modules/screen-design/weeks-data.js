@@ -327,24 +327,24 @@ const WEEKS = [
 },
 {
  n:10, title:"Link it, and check it",
- makes:["Click-through → B8","Before and after → D2, D3"],
+ makes:["Click-through: your B6 screens, linked (B8)","Before and after → D2, D3"],
  shown:[
   {s:"Mike works on his own deck, live", slides:"Mike’s deck", u:MIKE_DECK, ul:"Mike’s deck (SharePoint)", take:"The same deck you are making, built in front of you. Open it any time to see where his is up to."},
  ],
  three:[
-  {t:"A click-through that works", d:"B8: the journey clicks through, start to finish, checked in the PDF."},
+  {t:"A click-through that works", d:"Link every button on your B6 screens to the slide it leads to. That is B8: nothing else to make. Checked in the PDF."},
   {t:"Before and after", d:"D2, every step with a reason, and D3, your two most changed screens side by side."},
   {t:"One read-through of Part C", d:"Before week 11: C1–C5 quote Part A, C6–C8 name a decision, about 70–90 words each.", open:true},
  ],
  workshop:{
   slides:true,
   aim:"A prototype that clicks through in the PDF, the before and after shown side by side, and Part C read through once.",
-  out:{"sec": ["B8", "D2", "D3"]},
+  out:{"sec": ["B6", "B8", "D2", "D3"]},
   maybe:["C9", "D4"],
   run:[
-   {s:"Link your screens: your prototype", d:"Link every screen to the next, plus a way back and a way out. PowerPoint: <b>Insert › Link › Place in This Document</b>; Google Slides: <b>Insert › Link › Slides in this presentation</b>. Over a pasted picture, link a rectangle with no fill and no outline, and put a <b>Start the prototype →</b> link on the <code>B8</code> slide. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>."},
+   {s:"Link your screens: your prototype", d:"The links go on your <code>B6</code> slides, and that is <code>B8</code> done: no extra slide. In PowerPoint: <b>1</b> one screen per slide. <b>2</b> Insert › Shapes › Rectangle, drawn over a button. <b>3</b> Shape Format › Shape Fill › <b>No Fill</b>, and Shape Outline › <b>No Outline</b>. <b>4</b> With the rectangle selected, Insert › Link › <b>Place in This Document</b> (on a Mac, <b>This Document</b>), and pick the slide that button leads to. <b>5</b> Every button: Continue, Back, and a way out such as the logo going home. Copy the Back rectangle onto every slide and change where it goes. <b>6</b> Transitions › untick <b>On Mouse Click</b> on every slide, so only the buttons move you on. Google Slides: the same, with Insert › Link › <b>Slides in this presentation</b>. A whole app made this way: <a href=\"examples.html#pdf-prototype\">a prototype that is one PDF</a>."},
    {s:"Export a test PDF, and click it", d:"Export the deck as a PDF, open it in a browser, and click every link. A link that works in the editor can vanish in the export, and the PDF is what is marked."},
-   {s:"Before and after", d:"Check every step in <code>D2</code> has a reason, then fill <code>D3</code>: your two most changed screens, before beside after."},
+   {s:"Before and after", d:"<code>B8</code> and <code>D2</code> both look like lists with arrows, but they are different. B8 is where each button goes: it works. D2 is what happened to each old step, and why: it is better. Check every step in <code>D2</code> has a reason, then fill <code>D3</code>: your two most changed screens, before beside after."},
    {s:"Read two sections aloud", d:"Read two of your C sections to a partner: does each one describe, or defend? Fix the one that describes by naming what you rejected, and why."},
    {s:"Start the last two, if you can", d:"<code>C9</code>: list every source you cited, in Cite Them Right Harvard. Your Gallery choices and mood board already have theirs. <code>D4</code>: your AI statement, from your log in <code>A7</code>; no AI used is one line. Week 11 has no class, so start them here."},
   ],
@@ -364,15 +364,20 @@ const WEEKS = [
  three:[
  ],
  workshop:{
-  aim:"No class this week. Mike is in the room to help anyone who comes: polish, check and submit.",
-  when:"No class · drop in at the usual time, and Mike will help",
+  /* online or in the room: DROPIN in sd-common.js decides (example sheets load this file without it) */
+  aim: (typeof DROPIN === 'object' && DROPIN.where === 'online')
+    ? "No class this week. Mike is online on Teams from " + DROPIN.from + " to help anyone who joins: polish, check and submit. Message him on Teams and he marks you as attending."
+    : "No class this week. Mike is in the room to help anyone who comes: polish, check and submit.",
+  when: (typeof DROPIN === 'object' && DROPIN.where === 'online')
+    ? "No class · drop-in on Teams from " + DROPIN.from + ", and Mike will help"
+    : "No class · drop in at the usual time, and Mike will help",
   out:{"sec": ["C9", "D4"]},
   bring:"Your PDF",
   run:[
    {s:"C9, the reference list", d:"List everything you cited in <code>C9</code>. It is the easiest section in Part C, and the one most often missing."},
    {s:"D4, your AI statement", d:"Say whether you used AI. If you did: which tools, for what, where in the deck, and why. If you did, point to your log in A7. If not, one line: No AI used. <a href=\"toolkit.html#ai\">Using AI in this module</a>."},
    {s:"Assemble the PDF", d:"Export, open the PDF, and click every link one last time. Then <a href=\"assessment.html#handin\">hand it in</a>."},
-   {s:"Drop in, if you need to", d:"No teaching: export problems, Moodle, last read-throughs. If your work is done, submit and go."},
+   {s:"Drop in, if you need to", d:"No teaching: export problems, Moodle, last read-throughs. Where and when, and the last day for feedback, are in the card at the top of this page. If your work is done, submit and go."},
   ],
   between:"Submit, if you have not.",
   mistake:"Leaving the export to the last hour. It is always bigger than you think.",

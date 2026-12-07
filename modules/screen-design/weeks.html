@@ -337,6 +337,7 @@
   <h1 id="wtitle"></h1>
   <p class="wdate" id="wdate"></p>
   <div class="today" id="today"></div>
+  <div id="notice"></div>
 
   <nav class="jump" aria-label="On this page">
     <a href="#class">In class</a><a href="#workshop">Workshop</a><a href="#after">Before next week</a><a href="#stuck">Stuck?</a>
@@ -356,8 +357,8 @@
 
 </div>
 
-<script src="sd-common.js?v=202611241116"></script>
-<script src="weeks-data.js?v=202611241116"></script>
+<script src="sd-common.js?v=202612071200"></script>
+<script src="weeks-data.js?v=202612071200"></script>
 <script>
 const $ = s => document.querySelector(s);
 const NOW = SD.week();
@@ -440,6 +441,9 @@ function render(){
         : `<span class="none">Nothing yet — today sets your deck up.</span>`}
       <span class="deck"><span class="deck-t"><i style="width:${Math.round(done / SD.total * 100)}%"></i></span>
         <small>${done} of ${SD.total} sections done after today</small></span></div>`;
+
+  /* weeks 10 and 11: the drop-in and the last feedback before the break (DROPIN in sd-common.js) */
+  $('#notice').innerHTML = (w.n === SD.WEEKS || w.n === SD.WEEKS - 1) ? SD.dropinCard() : '';
 
   $('#class').innerHTML = `
     <div class="bh"><h2>Lecture theatre</h2><span class="when">1h · 09:00–10:00 · GM LT7, Geoffrey Manton · everyone</span></div>

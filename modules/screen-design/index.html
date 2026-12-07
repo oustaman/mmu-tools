@@ -403,6 +403,7 @@
 
   <!-- ===== THIS WEEK ===== -->
   <div class="nowbox" id="nowbox"></div>
+  <div id="notice"></div>
 
   <h1>Screen Design 2026–27</h1>
   <section class="brief" id="brief">
@@ -470,8 +471,8 @@
 </div>
 
 
-<script src="sd-common.js?v=202611241116"></script>
-<script src="weeks-data.js?v=202611241116"></script>
+<script src="sd-common.js?v=202612071200"></script>
+<script src="weeks-data.js?v=202612071200"></script>
 <script>
 /* The table is derived from weeks-data.js, not kept a second time. An earlier
    version held its own copy of the eleven weeks and the two drifted the moment
@@ -539,7 +540,7 @@ document.getElementById('hbar').innerHTML = SD.SESSIONS.map(x => `
        same list the week page ticks, not the sections that happen to fall due. */
     const W = WEEKS.find(x => x.n === w), bySec = s => SD.all.find(i => i.sec === s);
     const made = W.workshop.out.sec.map(bySec).filter(Boolean), maybe = (W.workshop.maybe || []).map(bySec).filter(Boolean);
-    title = W.dead ? 'Drop-in session. No class: work on your deck, and Mike is in the room to help.' : `This week: ${W.title}`;
+    title = W.dead ? (SD.DROPIN.where === 'online' ? `Drop-in session. No class: work on your deck, and Mike is on Teams from ${SD.DROPIN.from} to help.` : 'Drop-in session. No class: work on your deck, and Mike is in the room to help.') : `This week: ${W.title}`;
     list = [...made.map(i => [i, false]), ...maybe.map(i => [i, true])].map(([i, opt]) => {
       const ok = SD.isDone(i.key);
       return `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : '○'}</i><span><b class="sec">${i.sec}</b> ${i.t}${opt ? ' <em class="ifcan">if you can</em>' : ''}</span></li>`;
@@ -584,6 +585,8 @@ const fill = (id, n) => { const el=document.getElementById(id); if(!el) return;
   el.innerHTML = Array.from({length:n}, ()=>'<i></i>').join(''); };
 fill('d100',100); fill('dg1',33); fill('dg2',33); fill('dg3',34);
 document.getElementById('office').innerHTML = SD.officeCard();
+/* weeks 10 and 11: the drop-in and the last feedback before the break, under this week */
+{ const w = SD.week(); if (w === SD.WEEKS || w === SD.WEEKS - 1) document.getElementById('notice').innerHTML = SD.dropinCard(); }
 
 const root=document.documentElement;
 try{ const t=localStorage.getItem('sd-theme'); if(t) root.dataset.theme=t; }catch(e){}
