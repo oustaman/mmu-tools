@@ -67,7 +67,7 @@ const CONFUSED = [
       see: [['Software and kit', 'toolkit.html#tools']] },
     { id: 'ai-allowed', short: 'is AI allowed?', secs: ['A7', 'C8'],
       q: 'Am I allowed to use AI?',
-      a: 'Yes. The brief allows it, and not using it costs you nothing. The decisions and the argument stay yours. Log every use in A7 as you go.',
+      a: 'Yes, for the design work: ideas, mood boards, layouts, screens, even your prototype. Not for your thinking: your decisions, your critical thinking and your reflection in Part C stay yours. Not using it costs you nothing. Log every use in A7 as you go.',
       see: [['What is allowed', 'toolkit.html#ai']] },
     { id: 'testing', short: 'can I test it?', secs: ['C5'],
       q: 'Can I test my design with friends or family?',
